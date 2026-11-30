@@ -45,7 +45,7 @@ $(function() {
   <div class="headertitle"><div class="title">Intel&reg; XED Build Guide </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>August 2026</p>
+<div class="textblock"><p>November 2026</p>
 <h1 class="doxsection"><a class="anchor" id="INTRO"></a>
 Introduction</h1>
 <p>Intel&reg; XED can be built with many compilers:</p><ul>
@@ -175,7 +175,7 @@ The mbuild options</h1>
 <div class="line">                        be located.</div>
 <div class="line">  -v VERBOSE, --verbose=VERBOSE</div>
 <div class="line">                        Verbosity level. Defaults to value passed to env_t()</div>
-<div class="line">  --compiler=COMPILER   Compiler (ms,gnu,clang). Default is gnu on linux and </div>
+<div class="line">  --compiler=COMPILER   Compiler (ms,gnu,clang). Default is gnu on linux and</div>
 <div class="line">                        ms on windows.</div>
 <div class="line">  --debug               Debug build</div>
 <div class="line">  --shared              Shared DLL build</div>
@@ -198,18 +198,21 @@ The mbuild options</h1>
 <div class="line">                        Compiler toolchain</div>
 <div class="line">  --toolchain-vs=TOOLCHAIN_VS</div>
 <div class="line">                        Visual Studio root directory <span class="keywordflow">for</span> MSVS setup <span class="keyword">override</span>.</div>
-<div class="line">                        For MSVS 2017 and newer, include the edition</div>
-<div class="line">                        (e.g. .../Microsoft Visual Studio/2022/Professional).</div>
-<div class="line">                        Requires --compiler=ms and --msvs-version.</div>
+<div class="line">                        For MSVS 2017 and newer, include the edition (e.g.</div>
+<div class="line">                        .../Microsoft Visual Studio/2022/Professional).</div>
 <div class="line">  --msvs-version=MSVS_VERSION, --msvc-version=MSVS_VERSION, --msvsversion=MSVS_VERSION, --msvcversion=MSVS_VERSION</div>
 <div class="line">                        MSVS version 6=VC98, 7=VS .Net 2003, 8=VS 2005,</div>
 <div class="line">                        9=VS2008, 10=VS 2010/DEV10, 11=VS2012/DEV11,</div>
-<div class="line">                        12=VS2013, 14=VS2015, 15=VS2017, 16=VS2019, 17=VS2022, 18=VS2026</div>
-<div class="line">                        This sets certain flags and idioms <span class="keywordflow">for</span> quirks in some</div>
-<div class="line">                        compilers.</div>
+<div class="line">                        12=VS2013, 14=VS2015, 15=VS2017, 16=VS2019, 17=VS2022,</div>
+<div class="line">                        18=VS2026. This sets certain flags and idioms <span class="keywordflow">for</span></div>
+<div class="line">                        quirks in some compilers.</div>
 <div class="line">  --setup-msvc, --setup-msvs, --msvs-setup, --msvc-setup</div>
 <div class="line">                        Use the value of the --msvc-version to initialize the</div>
 <div class="line">                        MSVC configuration.</div>
+<div class="line">  --no-mscrt            No implicit MSVC CRT-library build knob (/MT[d],</div>
+<div class="line">                        /MD[d])</div>
+<div class="line">  --icc-version=ICC_VERSION, --iccver=ICC_VERSION, --icc-ver=ICC_VERSION</div>
+<div class="line">                        ICC/ICL version 7, 8, 9, 10, 11</div>
 <div class="line">  --gcc-version=GCC_VERSION, --gccversion=GCC_VERSION, --gcc-ver=GCC_VERSION</div>
 <div class="line">                        GCC version, with dots as in 2.96, 3.4.3, 4.2.0, etc.</div>
 <div class="line">  --cc=CC               full path to C compiler</div>
@@ -243,8 +246,11 @@ The mbuild options</h1>
 <div class="line">  --messages            Enable use xed<span class="stringliteral">&#39;s debug messages</span></div>
 <div class="line"><span class="stringliteral">  --no-pedantic         Disable -pedantic (gnu/clang compilers).</span></div>
 <div class="line"><span class="stringliteral">  --asserts             Enable use xed&#39;</span>s asserts</div>
+<div class="line">  --no-api-check        Disable API input validation checks</div>
 <div class="line">  --clr                 Compile <span class="keywordflow">for</span> Microsoft CLR</div>
 <div class="line">  --no-werror           Disable use of -Werror on GNU compiles</div>
+<div class="line">  --security-level=SECURITY_LEVEL</div>
+<div class="line">                        Security build level: 1(Medium), 2(High), 3(Highest)</div>
 <div class="line">  --show-dag            Show the dependence DAG</div>
 <div class="line">  --ext=EXT             Add extension files of the form pattern-name:file-</div>
 <div class="line">                        name.txt</div>
@@ -256,35 +262,36 @@ The mbuild options</h1>
 <div class="line">                        XED extension dir</div>
 <div class="line">  --tests-extension=TESTS_EXT</div>
 <div class="line">                        Tests directories extension</div>
-<div class="line">  --<span class="keywordflow">default</span>-isa-extf=DEFAULT_ISA</div>
-<div class="line">                        Override the <span class="keywordflow">default</span> ISA files.cfg file</div>
-<div class="line">  --no-avx512           Do not include AVX512 (nor down-stream unrelated</div>
-<div class="line">                        technologies).</div>
-<div class="line">  --no-ivb              Do not include IVB.</div>
-<div class="line">  --no-hsw              Do not include HSW.</div>
-<div class="line">  --no-mpx              Do not include MPX.</div>
-<div class="line">  --no-cet              Do not include CET.</div>
-<div class="line">  --no-knl              Do no include KNL AVX512{PF,ER}.</div>
-<div class="line">  --no-knm              Do not include KNM.</div>
-<div class="line">  --no-skl              Do not include SKL (Skylake Client).</div>
-<div class="line">  --no-skx              Do not include SKX (Skylake Server).</div>
-<div class="line">  --no-clx              Do not include CLX (Cascade Lake Server).</div>
-<div class="line">  --no-cpx              Do not include CPX (Cooper Lake Server).</div>
-<div class="line">  --no-cnl              Do not include CNL.</div>
-<div class="line">  --no-icl              Do not include ICL.</div>
-<div class="line">  --no-tgl              Do not include TGL.</div>
-<div class="line">  --no-adl              Do not include ADL.</div>
-<div class="line">  --no-spr              Do not include SPR.</div>
-<div class="line">  --no-future           Do not include future NI.</div>
-<div class="line">  --no-amd              Disable AMD <span class="keyword">public</span> instructions</div>
-<div class="line">  --no-via              Disable VIA <span class="keyword">public</span> instructions</div>
-<div class="line">  --no-lakefield        Disable lakefield <span class="keyword">public</span> instructions</div>
-<div class="line">  --no-gnr              Disable Granite Rapids <span class="keyword">public</span> instructions</div>
-<div class="line">  --no-srf              Disable Sierra Forest <span class="keyword">public</span> instructions</div>
-<div class="line">  --no-cwf              Disable Clearwater Forest <span class="keyword">public</span> instructions</div>
-<div class="line">  --no-ptl              Disable Panther Lake <span class="keyword">public</span> instructions</div>
-<div class="line">  --no-emr              Disable Emerald Rapids <span class="keyword">public</span> instructions</div>
-<div class="line">  --no-arl              Disable Arrow Lake <span class="keyword">public</span> instructions</div>
+<div class="line">  --default-isa-extf=DEFAULT_ISA</div>
+<div class="line">                        Override the default ISA files.cfg file</div>
+<div class="line">  --no-gnr              Do not include gnr</div>
+<div class="line">  --no-cet              Do not include cet</div>
+<div class="line">  --no-adl              Do not include adl</div>
+<div class="line">  --no-cnl              Do not include cnl</div>
+<div class="line">  --no-arl              Do not include arl</div>
+<div class="line">  --no-clx              Do not include clx</div>
+<div class="line">  --no-ptl              Do not include ptl</div>
+<div class="line">  --no-avx512           Do not include avx512 (nor downstream </div>
+<div class="line">                        unrelated technologies).</div>
+<div class="line">  --no-amd              Do not include amd</div>
+<div class="line">  --no-mpx              Do not include mpx</div>
+<div class="line">  --no-cpx              Do not include cpx</div>
+<div class="line">  --no-emr              Do not include emr</div>
+<div class="line">  --no-skx              Do not include skx</div>
+<div class="line">  --no-skl              Do not include skl</div>
+<div class="line">  --no-spr              Do not include spr</div>
+<div class="line">  --no-srf              Do not include srf</div>
+<div class="line">  --no-tgl              Do not include tgl</div>
+<div class="line">  --no-cwf              Do not include cwf</div>
+<div class="line">  --no-nvl              Do not include nvl</div>
+<div class="line">  --no-knm              Do not include knm</div>
+<div class="line">  --no-future           Do not include future</div>
+<div class="line">  --no-knl              Do not include knl</div>
+<div class="line">  --no-via              Do not include via</div>
+<div class="line">  --no-dmr              Do not include dmr</div>
+<div class="line">  --no-cor              Do not include cor</div>
+<div class="line">  --no-lakefield        Do not include lakefield</div>
+<div class="line">  --no-icl              Do not include icl</div>
 <div class="line">  --dbghelp             Use dbghelp.dll on windows.</div>
 <div class="line">  --prefix=PREFIX_DIR   XED System install directory.</div>
 <div class="line">  --prefix-lib-dir=PREFIX_LIB_DIR</div>
@@ -292,37 +299,35 @@ The mbuild options</h1>
 <div class="line">  --install-dir=INSTALL_DIR</div>
 <div class="line">                        XED Install directory. Default: kits/xed-install-date-</div>
 <div class="line">                        os-cpu</div>
-<div class="line">  --kit-kind=KIT_KIND   Kit version <span class="keywordtype">string</span>.  The <span class="keywordflow">default</span> is <span class="stringliteral">&#39;base&#39;</span></div>
+<div class="line">  --kit-kind=KIT_KIND   Kit version string.  The default is <span class="stringliteral">&#39;base&#39;</span></div>
 <div class="line">  --limit-strings       Remove some strings to save space.</div>
 <div class="line">  --no-encoder          Disable the encoder</div>
 <div class="line">  --no-decoder          Disable the decoder</div>
-<div class="line">  --no-api-check        Disable API input validation checks</div>
 <div class="line">  --generator-options=GENERATOR_OPTIONS</div>
-<div class="line">                        Options to pass through <span class="keywordflow">for</span> the decode generator</div>
+<div class="line">                        Options to pass through for the decode generator</div>
 <div class="line">  --legal-header=LEGAL_HEADER</div>
-<div class="line">                        Use <span class="keyword">this</span> special legal header on <span class="keyword">public</span> header files</div>
+<div class="line">                        Use this special legal header on public header files</div>
 <div class="line">                        and examples.</div>
-<div class="line">  --python=PYTHONARG    Use a specific version of python <span class="keywordflow">for</span> subprocesses.</div>
+<div class="line">  --python=PYTHONARG    Use a specific version of python for subprocesses.</div>
 <div class="line">  --ld-library-path=LD_LIBRARY_PATH</div>
-<div class="line">                        Specify additions to LD_LIBRARY_PATH <span class="keywordflow">for</span> use when</div>
+<div class="line">                        Specify additions to LD_LIBRARY_PATH for use when</div>
 <div class="line">                        running ldd and making kits</div>
-<div class="line">  --ld-library-path-<span class="keywordflow">for</span>-tests=LD_LIBRARY_PATH_FOR_TESTS</div>
-<div class="line">                        Specify additions to LD_LIBRARY_PATH <span class="keywordflow">for</span> use when</div>
+<div class="line">  --ld-library-path-for-tests=LD_LIBRARY_PATH_FOR_TESTS</div>
+<div class="line">                        Specify additions to LD_LIBRARY_PATH for use when</div>
 <div class="line">                        running the tests</div>
 <div class="line">  --elf-dwarf, --dwarf  Use libelf/libdwarf. (Linux only)</div>
 <div class="line">  --elf-dwarf-precompiled</div>
 <div class="line">                        Use precompiled libelf/libdwarf from  the XED source</div>
-<div class="line">                        distribution. This is the currently required <span class="keywordflow">if</span> you</div>
+<div class="line">                        distribution. This is the currently required if you</div>
 <div class="line">                        are installing a kit. Implies the --elf-dwarf knob.</div>
 <div class="line">                        (Linux only)</div>
 <div class="line">  --strip=STRIP         Path to strip binary. (Linux only)</div>
 <div class="line">  --pti-test            INTERNAL TESTING OPTION.</div>
 <div class="line">  --compress-operands   use bit-fields to compress the operand storage.</div>
-<div class="line">  --add-orphan-inst-to-chip=CHIP</div>
+<div class="line">  --add-orphan-inst-to-chip=ADD_ORPHAN_INST_TO_CHIP</div>
 <div class="line">                        Add orphan isa-sets to the specified chip definition.</div>
 <div class="line">  --test-perf           Do performance test (on linux). Requires specific</div>
 <div class="line">                        external test binary.</div>
-<div class="line">  --<span class="keyword">static</span>-stripped     Make a <span class="keyword">static</span> libxed.a renaming internal symbols</div>
 <div class="line">  --set-copyright       Set the Intel copyright on Windows XED executable</div>
 <div class="line">  --asan                Use Address Sanitizer (on linux)</div>
 <div class="line">  --enc2                Build the enc2 fast encoder. Longer build.</div>
@@ -330,10 +335,14 @@ The mbuild options</h1>
 <div class="line">  --enc2-test-checked   Build the enc2 fast encoder *tests*. Test the checked</div>
 <div class="line">                        interface. Longer build.</div>
 <div class="line">  --enc2-operands-checked</div>
-<div class="line">                        A more strict testing of enc2 - validates operand values </div>
-<div class="line">                        as well as iforms</div>
+<div class="line">                        A more strict testing of enc2 - validates operand</div>
+<div class="line">                        values as well as iforms</div>
 <div class="line">  --encoder-chip=ENCODER_CHIP</div>
 <div class="line">                        Specific encoder chip. Default is ALL</div>
+<div class="line">  --py-export           Export XED APIs with a <span class="stringliteral">&#39;_py&#39;</span> suffixed func name</div>
+<div class="line">  --xedpy               Build and include XedPy, the high-level Python wrapper</div>
+<div class="line">                        for XED. This enables shared library and Python API</div>
+<div class="line">                        export, and installs Python examples.</div>
 <div class="line">  --setup-hooks         Copies git hook scripts locally and exits. Does NOT</div>
 <div class="line">                        build XED</div>
 </div><!-- fragment --> </div></div><!-- PageDoc -->

@@ -7,6 +7,7 @@ var dir_c905250153190ac9a0e58f61ab3d1cbf =
     [ "xed-build-defines.h", "xed-build-defines_8h.html", "xed-build-defines_8h" ],
     [ "xed-category-enum.h", "xed-category-enum_8h.html", "xed-category-enum_8h" ],
     [ "xed-chip-enum.h", "xed-chip-enum_8h.html", "xed-chip-enum_8h" ],
+    [ "xed-chip-features-max.h", "xed-chip-features-max_8h.html", "xed-chip-features-max_8h" ],
     [ "xed-chip-features.h", "xed-chip-features_8h.html", "xed-chip-features_8h" ],
     [ "xed-common-defs.h", "xed-common-defs_8h.html", "xed-common-defs_8h" ],
     [ "xed-common-hdrs.h", "xed-common-hdrs_8h.html", "xed-common-hdrs_8h" ],
